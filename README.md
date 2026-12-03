@@ -13,7 +13,7 @@ Run the OpenAI Codex CLI against a Microsoft Foundry instant-access model with M
 
 > **Microsoft Entra-managed machines:** Use the local workflow. Device authentication policies may prevent Azure CLI authentication from working correctly inside Docker.
 
-> **Instant access:** Create the Foundry resource and project in **West US 3** for this setup. Codex uses `gpt-5.6-sol` by model name, so no separate model deployment is required.
+> **Instant access:** Create the Foundry resource and project in **West US 3** for this setup. Codex uses `gpt-6.1-sol` by model name, so no separate model deployment is required.
 
 Both workflows now use Codex's command-backed provider authentication. Codex calls Azure CLI for a bearer token, refreshes it every five minutes, and never stores the token in this repository.
 
@@ -23,8 +23,21 @@ Both workflows now use Codex's command-backed provider authentication. Codex cal
 - A Microsoft Foundry project in **West US 3**, the supported region for instant access during preview.
 - The **Foundry User** role on the project or account.
 - WSL is recommended on Windows for path and shell compatibility.
-- Local workflow: Node.js, npm, and `sudo` access.
+- Local workflow: install [Node.js LTS and its bundled npm](https://nodejs.org/en/download), and have `sudo` access.
 - Docker workflow: Docker Desktop with Compose.
+
+For the local workflow, install Node.js and npm in the environment where you will run Codex (inside WSL if using WSL), then verify both are available:
+
+```bash
+node --version
+npm --version
+```
+
+Before running either workflow, make all repository shell scripts executable from the repository root:
+
+```bash
+chmod +x scripts/*.sh local/scripts/*.sh
+```
 
 Create or open a project in the new [Microsoft Foundry](https://ai.azure.com) experience and copy its project endpoint. It has this format:
 
@@ -32,7 +45,7 @@ Create or open a project in the new [Microsoft Foundry](https://ai.azure.com) ex
 https://RESOURCE-NAME.services.ai.azure.com/api/projects/PROJECT-NAME
 ```
 
-This setup uses the instant-access model `gpt-5.6-sol`, so you do not need to create a model deployment. See [Instant access to models in Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/instant-models#supported-models) for current availability and limitations.
+This setup uses the instant-access model `gpt-6.1-sol`, so you do not need to create a model deployment. See [Instant access to models in Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/instant-models#supported-models) for current availability and limitations.
 
 ## Local setup — one step
 
@@ -61,10 +74,10 @@ For repeatable setup, copy [`local/.env.example`](local/.env.example) to `local/
 
 ## Automatic token refresh
 
-The generated provider config uses the Foundry project endpoint and instant-access model name directly:
+The generated provider config uses the Foundry project endpoint and instant-access model name directly. Both workflows omit the `api-version` query parameter because passing it breaks Codex with this setup:
 
 ```toml
-model = "gpt-5.6-sol"
+model = "gpt-6.1-sol"
 
 [model_providers.azure]
 name = "Microsoft Foundry"
@@ -82,7 +95,7 @@ The helper requests the `https://ai.azure.com/.default` scope with `az account g
 You can override the defaults with:
 
 ```env
-AZURE_OPENAI_MODEL=gpt-5.6-sol
+AZURE_OPENAI_MODEL=gpt-6.1-sol
 AZURE_AI_TOKEN_SCOPE=https://ai.azure.com/.default
 CODEX_AZURE_AUTH_REFRESH_INTERVAL_MS=300000
 CODEX_AZURE_AUTH_TIMEOUT_MS=5000

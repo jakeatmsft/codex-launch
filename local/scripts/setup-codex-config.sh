@@ -7,7 +7,7 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_common.sh"
 load_codex_local_env
 
 endpoint="$(normalize_foundry_project_endpoint)"
-model="${AZURE_OPENAI_MODEL:-gpt-5.6-sol}"
+model="${AZURE_OPENAI_MODEL:-gpt-6.1-sol}"
 reasoning_effort="${CODEX_MODEL_REASONING_EFFORT:-high}"
 codex_home="$(default_codex_home)"
 auth_command="${CODEX_AZURE_AUTH_COMMAND:-${codex_home}/bin/fetch-azure-openai-token.sh}"

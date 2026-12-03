@@ -6,7 +6,7 @@ endpoint="${endpoint%/}"
 if [ -n "${endpoint}" ] && [[ "${endpoint}" != http://* && "${endpoint}" != https://* ]]; then
   endpoint="https://${endpoint}"
 fi
-model="${AZURE_OPENAI_MODEL:-gpt-5.6-sol}"
+model="${AZURE_OPENAI_MODEL:-gpt-6.1-sol}"
 reasoning_effort="${CODEX_MODEL_REASONING_EFFORT:-high}"
 refresh_interval_ms="${CODEX_AZURE_AUTH_REFRESH_INTERVAL_MS:-300000}"
 timeout_ms="${CODEX_AZURE_AUTH_TIMEOUT_MS:-5000}"

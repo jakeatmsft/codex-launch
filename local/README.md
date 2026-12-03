@@ -2,25 +2,38 @@
 
 The local workflow installs Codex and configures a Microsoft Foundry instant-access model with Microsoft Entra authentication in one command.
 
-> **Instant access:** Create the Foundry resource and project in **West US 3** for this setup. Codex uses `gpt-5.6-sol` by model name, so no separate model deployment is required.
+> **Instant access:** Create the Foundry resource and project in **West US 3** for this setup. Codex uses `gpt-6.1-sol` by model name, so no separate model deployment is required.
 
 ## Prerequisites
 
 - Azure CLI
-- Node.js and npm
+- [Node.js LTS and its bundled npm](https://nodejs.org/en/download)
 - `sudo` access for the `/etc/hosts` update
 - A Microsoft Foundry project in West US 3 with the Foundry User role
 
+Install Node.js and npm in the environment where you will run Codex (inside WSL if using WSL), then verify both are available:
+
+```bash
+node --version
+npm --version
+```
+
+From the repository root, make all shell scripts executable before running setup:
+
+```bash
+chmod +x scripts/*.sh local/scripts/*.sh
+```
+
 ## Run setup
 
-Copy the project endpoint from Foundry, replace the placeholder below, and run:
+Copy the project endpoint from Foundry without an `api-version` query parameter, replace the placeholder below, and run from the repository root:
 
 ```bash
 AZURE_AI_PROJECT_ENDPOINT=https://RESOURCE-NAME.services.ai.azure.com/api/projects/PROJECT-NAME \
 ./local/scripts/setup-local-codex.sh
 ```
 
-The default model is the instant-access model `gpt-5.6-sol`; no deployment is required. Instant access is currently in preview and limited to Foundry projects in West US 3. See [Microsoft's supported-model list](https://learn.microsoft.com/azure/foundry/concepts/instant-models#supported-models) for current availability.
+The default model is the instant-access model `gpt-6.1-sol`; no deployment is required. Instant access is currently in preview and limited to Foundry projects in West US 3. See [Microsoft's supported-model list](https://learn.microsoft.com/azure/foundry/concepts/instant-models#supported-models) for current availability.
 
 If Azure CLI is not signed in, the command starts `az login`. If Codex is not installed, it installs `@openai/codex` with npm.
 
@@ -57,7 +70,7 @@ flowchart TD
     Entra -->|"Access token"| AzureCLI
     AzureCLI -->|"Token on stdout"| Helper
     Helper -->|"Bearer token"| Codex
-    Codex -->|"Responses API request"| Foundry["Foundry instant model<br/>gpt-5.6-sol"]
+    Codex -->|"Responses API request"| Foundry["Foundry instant model<br/>gpt-6.1-sol"]
     Refresh["Every five minutes"] -.->|"Codex reruns helper"| Helper
 ```
 
@@ -78,7 +91,7 @@ Optional environment overrides:
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT=https://RESOURCE-NAME.services.ai.azure.com/api/projects/PROJECT-NAME
-AZURE_OPENAI_MODEL=gpt-5.6-sol
+AZURE_OPENAI_MODEL=gpt-6.1-sol
 AZURE_AI_TOKEN_SCOPE=https://ai.azure.com/.default
 CODEX_MODEL_REASONING_EFFORT=high
 CODEX_AZURE_AUTH_REFRESH_INTERVAL_MS=300000

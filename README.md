@@ -1,12 +1,12 @@
 # OpenAI Codex CLI for Microsoft Foundry
 
-Demo video: https://www.youtube.com/watch?v=oAc-ihUNXRE
+🎬 Demo video: https://www.youtube.com/watch?v=oAc-ihUNXRE
 
 <img src="uni-dev.png" width="120" alt="Codex CLI" align="right" />
 
 Run the OpenAI Codex CLI against a Microsoft Foundry instant-access model with Microsoft Entra authentication, either directly on your machine or in Docker.
 
-## Choose a workflow
+## 🧭 Choose a workflow
 
 1. **Local (recommended):** install and configure Codex on the host with one setup command.
 2. **Docker:** keep Codex isolated and mount `./src` as its workspace.
@@ -17,7 +17,7 @@ Run the OpenAI Codex CLI against a Microsoft Foundry instant-access model with M
 
 Both workflows now use Codex's command-backed provider authentication. Codex calls Azure CLI for a bearer token, refreshes it every five minutes, and never stores the token in this repository.
 
-## Prerequisites
+## 📋 Prerequisites
 
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) installed on the host.
 - A Microsoft Foundry project in **West US 3**, the supported region for instant access during preview.
@@ -47,7 +47,7 @@ https://RESOURCE-NAME.services.ai.azure.com/api/projects/PROJECT-NAME
 
 This setup uses the instant-access model `gpt-6.1-sol`, so you do not need to create a model deployment. See [Instant access to models in Microsoft Foundry](https://learn.microsoft.com/azure/foundry/concepts/instant-models#supported-models) for current availability and limitations.
 
-## Local setup — one step
+## 💻 Local setup — one step
 
 From the repository root, replace the project endpoint and run this single command:
 
@@ -72,7 +72,7 @@ codex
 
 For repeatable setup, copy [`local/.env.example`](local/.env.example) to `local/.env`, fill in the values, and rerun `./local/scripts/setup-local-codex.sh` without inline variables. See the [local setup guide](local/README.md) for overrides and troubleshooting.
 
-## Automatic token refresh
+## 🔄 Automatic token refresh
 
 The generated provider config uses the Foundry project endpoint and instant-access model name directly. Both workflows omit the `api-version` query parameter because passing it breaks Codex with this setup:
 
@@ -101,7 +101,7 @@ CODEX_AZURE_AUTH_REFRESH_INTERVAL_MS=300000
 CODEX_AZURE_AUTH_TIMEOUT_MS=5000
 ```
 
-## Docker setup — one step
+## 🐳 Docker setup — one step
 
 From the repository root, replace the project endpoint and run:
 
@@ -121,14 +121,14 @@ AZURE_AI_PROJECT_ENDPOINT=https://RESOURCE-NAME.services.ai.azure.com/api/projec
 
 Skip an image rebuild with `--no-build`. To keep settings in a file, copy [`.env.example`](.env.example) to `.env`, update it, and run `./scripts/run-codex-container.sh`.
 
-## What this repo includes
+## 📦 What this repo includes
 
 - A local installer for Codex, Foundry instant-access configuration, shell setup, and host-name synchronization.
 - A Docker image with `@openai/codex`, Azure CLI, Python, and .NET 8.
 - The same Azure CLI-backed token helper and refresh interval in both workflows.
 - Guided exercises under [`labs/`](labs/README.md).
 
-## Project structure
+## 📁 Project structure
 
 ```text
 .
